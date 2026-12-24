@@ -1,7 +1,8 @@
 # NoteFlow — Dynamic Admin Panel Template
 
-![Preview panel admin NoteFlow](assets/img/preview.png)
+[**Buka demo NoteFlow**](https://laluarifta.github.io/interactive-SaaS-Workspace-Notes-Dashboard-web/)
 
+![Preview panel admin NoteFlow](assets/img/preview.png)
 
 ## Jalankan
 
