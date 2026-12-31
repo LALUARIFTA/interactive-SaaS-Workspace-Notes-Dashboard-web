@@ -4,20 +4,21 @@ Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA) · [Portofo
 
 [**Buka demo NoteFlow**](https://laluarifta.github.io/interactive-SaaS-Workspace-Notes-Dashboard-web/)
 
+NoteFlow adalah dashboard catatan dan tugas tim yang berjalan di browser. Gunakan contoh bawaan untuk mencoba papan Kanban, kalender, pencarian, dan analitik tanpa menyiapkan server aplikasi.
+
 ![Preview panel admin NoteFlow](assets/img/preview.png)
 
 ## Jalankan
 
-ES module (`<script type="module">`) butuh server statis — bukan buka langsung via `file://`.
+Modul JavaScript memerlukan server HTTP. Membuka `index.html` melalui `file://` dapat memblokir pemuatan modul. Dengan Git dan Python 3:
 
 ```bash
-# salah satu:
-npx serve .
-python -m http.server 8000
-# atau VS Code "Live Server"
+git clone https://github.com/LALUARIFTA/interactive-SaaS-Workspace-Notes-Dashboard-web.git
+cd interactive-SaaS-Workspace-Notes-Dashboard-web
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Buka `http://localhost:8000` (atau port yang dipakai).
+Buka <http://127.0.0.1:8000/>. Sebagai alternatif, gunakan `npx serve .` dari folder yang sama dan ikuti URL yang dicetak server.
 
 ## Struktur
 
@@ -51,20 +52,13 @@ Buka `http://localhost:8000` (atau port yang dipakai).
 
 ## Arsitektur data
 
-- `core/store.js` — satu `state` mutable + `saveState()`. `ponytail:` ganti `saveState`/`loadState` dengan fetch ke API saat backend tersedia.
-- `core/seed.js` — data template awal; reset tombol "Reset template data" mengembalikan seed.
-- Setiap mutasi memanggil `saveState()` lalu render ulang view terkait.
+- [store.js](assets/js/core/store.js) membaca dan menyimpan data di `localStorage`. Tambahkan catatan contoh dan muat ulang halaman dengan alamat dan port yang sama untuk memeriksa penyimpanan.
+- [seed.js](assets/js/core/seed.js) berisi data awal. **Reset template data** mengganti perubahan lokal dengan contoh bawaan.
+- Data tidak disinkronkan ke perangkat atau pengguna lain. Gunakan data contoh, bukan informasi pribadi tim.
 
-## Push ke GitHub
+## Publikasikan salinan di GitHub Pages
 
-```bash
-git init
-git add .
-git commit -m "feat: NoteFlow dynamic admin template"
-git branch -M main
-git remote add origin https://github.com/<user>/<repo>.git
-git push -u origin main
-```
+Buat **Fork** dan kirim perubahan ke repositori milikmu. Di **Settings → Pages**, pilih **Deploy from a branch**, cabang `main`, dan direktori `/ (root)`. `index.html` dan `assets/` harus berada di level yang sama. Setelah publikasi selesai, buka **Visit site** untuk mencoba hasilnya.
 
 ## Catatan
 
