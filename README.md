@@ -1,5 +1,7 @@
 # NoteFlow — Dynamic Admin Panel Template
 
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+
 [**Buka demo NoteFlow**](https://laluarifta.github.io/interactive-SaaS-Workspace-Notes-Dashboard-web/)
 
 ![Preview panel admin NoteFlow](assets/img/preview.png)
